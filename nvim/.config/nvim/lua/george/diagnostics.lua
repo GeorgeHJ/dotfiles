@@ -60,9 +60,15 @@ vim.diagnostic.config({
 -- Refresh virtual text when cursor moves
 vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
   callback = function()
+    local line = vim.api.nvim_win_get_cursor(0)[1]
+    if vim.b._diag_last_cursor_line == line then
+      return
+    end
+    vim.b._diag_last_cursor_line = line
+
     local diagnostics = vim.diagnostic.get(0)
     if #diagnostics > 0 then
-      vim.diagnostic.show()
+      vim.diagnostic.show(nil, 0)
     end
   end,
 })
