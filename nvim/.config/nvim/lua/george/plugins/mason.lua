@@ -22,7 +22,7 @@ return {
         "lua_ls",
         "bashls",
         "marksman",
-        "basedpyright",
+        "ty",
         "harper_ls"
       },
       automatic_enable = false,
