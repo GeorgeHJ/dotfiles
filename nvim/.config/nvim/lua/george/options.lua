@@ -9,6 +9,7 @@ o.scrolloff = 5
 o.list = true
 o.showmode = false
 o.confirm = true
+o.updatetime = 200
 
 -- Indentation
 o.tabstop = 4

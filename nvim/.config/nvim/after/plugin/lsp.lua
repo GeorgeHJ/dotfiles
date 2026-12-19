@@ -57,8 +57,8 @@ vim.lsp.config("*", {
 })
 
 vim.lsp.enable("lua_ls")
-vim.lsp.enable("basedpyright")
 vim.lsp.enable("ruff")
+vim.lsp.enable("ty")
 vim.lsp.enable("bashls")
 vim.lsp.enable("marksman")
 vim.lsp.enable("harper_ls")
