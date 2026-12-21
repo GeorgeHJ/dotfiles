@@ -2,25 +2,23 @@ vim.api.nvim_create_augroup("LSP", { clear = true })
 vim.api.nvim_create_autocmd({ "LspAttach" }, {
   group = "LSP",
   callback = function(args)
-    local bufnr = args.buf
-    local l = vim.lsp.buf
-    local tb = require("telescope.builtin")
-    local ta = require("tiny-code-action")
-    local wk = require("which-key")
-
     local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
-
+    local bufnr = args.buf
     if vim.bo[bufnr].buftype == 'help' then
-      client:stop()
       return
     end
-
-    if client:supports_method("textDocument/inlayHint") then
-      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-    end
-
     if vim.b[bufnr].lsp_keymaps_set then
       return
+    end
+
+    local ok_tb, tb = pcall(require, "telescope.builtin")
+    local ok_ta, ta = pcall(require, "tiny-code-action")
+    local ok_wk, wk = pcall(require, "which-key")
+    if not (ok_tb and ok_ta and ok_wk) then return end
+
+    local l = vim.lsp.buf
+    if client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
     end
 
     wk.add({
