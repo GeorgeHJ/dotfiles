@@ -18,9 +18,9 @@ return {
       },
       {
         mode = "n",
-        { "<leader>z", "<cmd>set spell!<cr>", desc = "Toggle Spellcheck", silent = true, noremap = true },
         { "<leader>w", group = "Vimwiki", icon = { icon = "󰠮", color = "purple" } },
         { "<leader>o", group = "Toggles", icon = { icon = "", color = "yellow" } },
+        { "<leader>oz", "<cmd>set spell!<cr>", desc = "Toggle Spellcheck", silent = true, noremap = true },
         {
           "<leader>od",
           callback = function()
