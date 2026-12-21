@@ -7,6 +7,11 @@ vim.api.nvim_create_autocmd({ "LspAttach" }, {
     if vim.bo[bufnr].buftype == 'help' then
       return
     end
+
+    if client:supports_method("textDocument/inlayHint") then
+      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+    end
+
     if vim.b[bufnr].lsp_keymaps_set then
       return
     end
@@ -17,10 +22,6 @@ vim.api.nvim_create_autocmd({ "LspAttach" }, {
     if not (ok_tb and ok_ta and ok_wk) then return end
 
     local l = vim.lsp.buf
-    if client:supports_method("textDocument/inlayHint") then
-      vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-    end
-
     wk.add({
       {
         mode = { "n" },
