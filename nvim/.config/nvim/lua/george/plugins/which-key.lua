@@ -10,22 +10,25 @@ return {
   end,
   config = function()
     local wk = require("which-key")
-  wk.add({
-    {
-      mode = { "n", "v" },
-      { "<C-y>", '"+y', desc = "Yank to Clipboard", icon = "", silent = true, noremap = true },
-      { "<C-p>", '"+p', desc = "Paste from Clipboard", icon = "", silent = true, noremap = true },
-    },
-    {
-    mode = "n",
-    { "<leader>z", "<cmd>set spell!<cr>", desc = "Toggle Spellcheck", silent = true, noremap = true },
-    { "<leader>w", group = "Vimwiki", icon = { icon = "󰠮", color = "purple" } },
-    { "<leader>o", group = "Toggles", icon = { icon = "", color = "yellow" } },
-    { "<leader>od",
-        callback=function()
-          vim.diagnostic.enable(not vim.diagnostic.is_enabled())
-        end,
-        desc = "Toggle Diagnostics" },
-  }})
+    wk.add({
+      {
+        mode = { "n", "v" },
+        { "<C-y>", '"+y', desc = "Yank to Clipboard", icon = "", silent = true, noremap = true },
+        { "<C-p>", '"+p', desc = "Paste from Clipboard", icon = "", silent = true, noremap = true },
+      },
+      {
+        mode = "n",
+        { "<leader>z", "<cmd>set spell!<cr>", desc = "Toggle Spellcheck", silent = true, noremap = true },
+        { "<leader>w", group = "Vimwiki", icon = { icon = "󰠮", color = "purple" } },
+        { "<leader>o", group = "Toggles", icon = { icon = "", color = "yellow" } },
+        {
+          "<leader>od",
+          callback = function()
+            vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+          end,
+          desc = "Toggle Diagnostics",
+        },
+      },
+    })
   end,
 }
