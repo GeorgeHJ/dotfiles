@@ -23,7 +23,8 @@ return {
         "bashls",
         "marksman",
         "ty",
-        "harper_ls"
+        "harper_ls",
+        "taplo",
       },
       automatic_enable = false,
     })
