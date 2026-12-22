@@ -1,3 +1,4 @@
+---@type table<string, any>
 local opt = vim.opt_local
 local ok, wk = pcall(require, "which-key")
 
