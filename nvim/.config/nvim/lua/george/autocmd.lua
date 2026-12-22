@@ -15,7 +15,7 @@ vim.api.nvim_create_autocmd({ "BufWinLeave" }, {
   pattern = { "*.*" },
   group = fold_augroup,
   desc = "save view (folds), when closing file",
-  command = "mkview",
+  command = "silent! mkview",
 })
 
 -- Load folds on open
