@@ -10,12 +10,27 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+local function should_manage_view(bufnr)
+  if vim.bo[bufnr].buftype ~= "" then
+    return false
+  end
+  if vim.api.nvim_buf_get_name(bufnr) == "" then
+    return false
+  end
+  local ft = vim.bo[bufnr].filetype
+  return ft ~= "gitcommit" and ft ~= "gitrebase"
+end
+
 -- Save folds on close
 vim.api.nvim_create_autocmd({ "BufWinLeave" }, {
   pattern = { "*" },
   group = fold_augroup,
   desc = "save view (folds), when closing file",
-  command = "silent! mkview",
+  callback = function(args)
+    if should_manage_view(args.buf) then
+      vim.cmd("silent! mkview")
+    end
+  end,
 })
 
 -- Load folds on open
@@ -23,17 +38,20 @@ vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
   pattern = { "*" },
   group = fold_augroup,
   desc = "load view (folds), when opening file",
-  command = "silent! loadview",
+  callback = function(args)
+    if should_manage_view(args.buf) then
+      vim.cmd("silent! loadview")
+    end
+  end,
 })
-
 local nolist_augroup = vim.api.nvim_create_augroup("nolist", { clear = true })
 -- Disable list mode for special buffer types
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
-    "qf", -- quickfix/location list
-    "help", -- help pages
-    "man", -- man pages
-    "lspinfo", -- LSP info
+    "qf",          -- quickfix/location list
+    "help",        -- help pages
+    "man",         -- man pages
+    "lspinfo",     -- LSP info
     "checkhealth", -- health check
     "TelescopePrompt",
     "NvimTree",
