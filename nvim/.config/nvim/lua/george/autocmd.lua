@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Save folds on close
 vim.api.nvim_create_autocmd({ "BufWinLeave" }, {
-  pattern = { "*.*" },
+  pattern = { "*" },
   group = fold_augroup,
   desc = "save view (folds), when closing file",
   command = "silent! mkview",
@@ -20,7 +20,7 @@ vim.api.nvim_create_autocmd({ "BufWinLeave" }, {
 
 -- Load folds on open
 vim.api.nvim_create_autocmd({ "BufWinEnter" }, {
-  pattern = { "*.*" },
+  pattern = { "*" },
   group = fold_augroup,
   desc = "load view (folds), when opening file",
   command = "silent! loadview",
