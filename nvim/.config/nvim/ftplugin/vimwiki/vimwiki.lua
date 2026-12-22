@@ -1,3 +1,4 @@
+---@type table<string, any>
 local opt = vim.opt_local
 local ok, wk = pcall(require, "which-key")
 
@@ -11,8 +12,6 @@ opt.shiftwidth = 2
 opt.tabstop = 2
 opt.softtabstop = 2
 opt.commentstring = "<!--%s-->"
-vim.treesitter.language.register( "markdown" , "vimwiki")
-vim.treesitter.start()
 
 if ok then
   wk.add({
