@@ -5,20 +5,7 @@ return {
     branch = "main",
     lazy = false,
     config = function()
-      require("nvim-treesitter").install({
-        "vim",
-        "vimdoc",
-        "lua",
-        "python",
-        "bash",
-        "latex",
-        "ledger",
-        "markdown",
-        "markdown_inline",
-        "yaml",
-        "html",
-        "toml",
-      })
+      require("nvim-treesitter").install(require("george.treesitter").languages)
     end,
   },
   {
