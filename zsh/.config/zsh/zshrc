@@ -17,7 +17,6 @@ XDG_STATE_HOME=${XDG_STATE_HOME:-$HOME/.local/state}
 HISTFILE=$XDG_STATE_HOME/zsh/history
 HISTSIZE=10000
 SAVEHIST=10000
-HISTDUP=erase
 if [[ ! -f "$HISTFILE" ]];then
 	mkdir -p "$XDG_STATE_HOME/zsh" && touch "$HISTFILE"
 fi
