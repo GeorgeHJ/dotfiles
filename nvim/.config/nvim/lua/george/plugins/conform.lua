@@ -6,7 +6,6 @@ return {
 
     conform.setup({
       formatters_by_ft = {
-        sh = { "shfmt" },
         markdown = { "markdownlint", "trim_newlines", "trim_whitespace" },
         vimwiki = { "markdownlint", "trim_newlines", "trim_whitespace" },
         ledger = { "trim_newlines", "trim_whitespace" },
