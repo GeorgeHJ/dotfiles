@@ -30,29 +30,29 @@ tmux*)
 esac
 
 vicd() {
-case "$TERM" in
+	case "$TERM" in
 	xterm-kitty)
-	dst="$(TERM=kitty-direct command vifm --choose-dir - "$@")"
+		dst="$(TERM=kitty-direct command vifm --choose-dir - "$@")"
 		;;
-	 tmux-256color)
-	dst="$(TERM=tmux-direct command vifm --choose-dir - "$@")"
+	tmux-256color)
+		dst="$(TERM=tmux-direct command vifm --choose-dir - "$@")"
 		;;
-	 xterm-256color)
-	dst="$(TERM=xterm-direct command vifm --choose-dir - "$@")"
+	xterm-256color)
+		dst="$(TERM=xterm-direct command vifm --choose-dir - "$@")"
 		;;
 	*)
-	dst="$(command vifm --choose-dir - "$@")"
+		dst="$(command vifm --choose-dir - "$@")"
 		;;
-esac
+	esac
 	if [ -z "$dst" ]; then
 		echo 'Directory picking cancelled/failed'
 		return 1
 	fi
-	cd "$dst" || exit
+	cd "$dst" || return 1
 }
 
 json_tree_file() {
-	if [ ! -f "$1" ];then
+	if [ ! -f "$1" ]; then
 		return 1
 	fi
 	nu -c "open $1 | tree"
