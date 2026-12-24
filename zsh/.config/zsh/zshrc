@@ -17,7 +17,6 @@ XDG_STATE_HOME=${XDG_STATE_HOME:-$HOME/.local/state}
 HISTFILE=$XDG_STATE_HOME/zsh/history
 HISTSIZE=10000
 SAVEHIST=10000
-HISTDUP=erase
 if [[ ! -f "$HISTFILE" ]];then
 	mkdir -p "$XDG_STATE_HOME/zsh" && touch "$HISTFILE"
 fi
@@ -239,7 +238,7 @@ typeset -g -A key
 key[Home]="${terminfo[khome]}"
 key[End]="${terminfo[kend]}"
 key[Insert]="${terminfo[kich1]}"
-key[Backspace]="${terminfo[kbs]}":
+key[Backspace]="${terminfo[kbs]}"
 key[Delete]="${terminfo[kdch1]}"
 key[Up]="${terminfo[kcuu1]}"
 key[Down]="${terminfo[kcud1]}"
@@ -385,10 +384,16 @@ if [[ $unamea == *Android* ]] ;then
 	[[ -f "$PREFIX/share/fzf/completion.zsh" ]] && source "$PREFIX/share/fzf/completion.zsh"
 	[[ -f "$PREFIX/share/fzf/key-bindings.zsh" ]] && source "$PREFIX/share/fzf/key-bindings.zsh"
 else
-	[[ -f "/usr/share/fzf/completion.zsh" ]] && source /usr/share/fzf/completion.zsh
-	[[ -f "/usr/share/fzf/key-bindings.zsh" ]] && source /usr/share/fzf/key-bindings.zsh
-	[[ -f "/usr/share/doc/fzf/examples/completion.zsh" ]] && source /usr/share/doc/fzf/examples/completion.zsh
-	[[ -f "/usr/share/doc/fzf/examples/key-bindings.zsh" ]] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+	if [[ -f "/usr/share/fzf/completion.zsh" ]]
+		then source /usr/share/fzf/completion.zsh
+	elif [[ -f "/usr/share/doc/fzf/examples/completion.zsh" ]]
+		then source /usr/share/doc/fzf/examples/completion.zsh
+	fi
+	if [[ -f "/usr/share/fzf/key-bindings.zsh" ]]
+		then source /usr/share/fzf/key-bindings.zsh
+	elif [[ -f "/usr/share/doc/fzf/examples/key-bindings.zsh" ]]
+		then source /usr/share/doc/fzf/examples/key-bindings.zsh
+	fi
 fi
 # Preview alt-c directories with tree
 export FZF_ALT_C_OPTS="--preview 'tree -C {} | head -100'"
