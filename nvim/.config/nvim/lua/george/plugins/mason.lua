@@ -24,7 +24,7 @@ return {
         "marksman",
         "ty",
         "harper_ls",
-        "taplo",
+        "tombi",
       },
       automatic_enable = false,
     })
