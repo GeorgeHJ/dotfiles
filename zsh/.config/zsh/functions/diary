@@ -17,7 +17,6 @@ function diary() {
 						y)
 								nvim -c "VimwikiMakeYesterdayDiaryNote $wiki_no"; return;;
 				esac
-				echo $OPTARG
 		done
 		# Catch arguments only
 		if [[ -z $opts ]]; then

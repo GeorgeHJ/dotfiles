@@ -6,8 +6,8 @@ return {
     "VimwikiIndex",
     "VimwikiDiaryIndex",
     "VimwikiMakeDiaryNote",
-    "VimwikiYesterdayDiaryNote",
-    "VimwikiTomorrowDiaryNote",
+    "VimwikiMakeYesterdayDiaryNote",
+    "VimwikiMakeTomorrowDiaryNote",
   },
   init = function()
     vim.g.vimwiki_ext2syntax = {
